@@ -1,12 +1,19 @@
 import { Flame, ChevronRight, Phone, AlertTriangle, Zap, Package, Settings, GraduationCap, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import heroSecurityImg from '../assets/hero-security.png';
+import fireSafetyImg from '../assets/fire-safety.png';
+import fireProtectionImg from '../assets/fire-protection.png';
+import fireFightingImg from '../assets/fire-fighting.png';
+import fireEquipmentImg from '../assets/fire-equipment.png';
+import fireTestingImg from '../assets/fire-testing.png';
+import fireTrainingImg from '../assets/fire-training.png';
 
 const services = [
-  { icon: AlertTriangle, title: 'Fire Protection Services', color: 'text-red-600', bg: 'bg-red-50', border: 'border-red-200', items: ['Fire Safety Management', 'Fire Risk Assessment', 'Fire Safety Audit', 'Fire Prevention Solutions', 'Emergency Response Planning', 'Fire Safety Consultancy'] },
-  { icon: Zap, title: 'Fire Fighting Systems', color: 'text-orange-600', bg: 'bg-orange-50', border: 'border-orange-200', items: ['Fire Alarm System Installation', 'Smoke & Heat Detector Installation', 'Fire Hydrant System', 'Automatic Sprinkler System', 'Fire Suppression Systems', 'Fire Pumps Installation'] },
-  { icon: Package, title: 'Fire Equipment Supply', color: 'text-yellow-600', bg: 'bg-yellow-50', border: 'border-yellow-200', items: ['Fire Extinguishers (ABC, CO₂, Foam, Water Mist, Clean Agent)', 'Fire Blankets', 'Emergency Exit Lights', 'Fire Signage', 'Fire Safety PPE', 'Gas Leak Detection Systems'] },
-  { icon: Settings, title: 'Testing & Maintenance', color: 'text-blue-600', bg: 'bg-blue-50', border: 'border-blue-200', items: ['Fire Extinguisher Refilling & Servicing', 'Fire Alarm Testing', 'Hydrant System Testing', 'Sprinkler Maintenance', 'Annual Maintenance Contracts (AMC)', 'Fire Equipment Inspection'] },
-  { icon: GraduationCap, title: 'Training & Compliance', color: 'text-green-600', bg: 'bg-green-50', border: 'border-green-500/20', items: ['Fire Safety Training', 'Fire Drill Management', 'Emergency Evacuation Training', 'First Aid Training', 'Fire Warden Training', 'Safety Awareness Programs'] },
+  { img: fireProtectionImg, icon: AlertTriangle, title: 'Fire Protection Services', color: 'text-red-600', bg: 'bg-red-50', border: 'border-red-200', items: ['Fire Safety Management', 'Fire Risk Assessment', 'Fire Safety Audit', 'Fire Prevention Solutions', 'Emergency Response Planning', 'Fire Safety Consultancy'] },
+  { img: fireFightingImg,   icon: Zap, title: 'Fire Fighting Systems', color: 'text-orange-600', bg: 'bg-orange-50', border: 'border-orange-200', items: ['Fire Alarm System Installation', 'Smoke & Heat Detector Installation', 'Fire Hydrant System', 'Automatic Sprinkler System', 'Fire Suppression Systems', 'Fire Pumps Installation'] },
+  { img: fireEquipmentImg,  icon: Package, title: 'Fire Equipment Supply', color: 'text-yellow-600', bg: 'bg-yellow-50', border: 'border-yellow-200', items: ['Fire Extinguishers (ABC, CO₂, Foam, Water Mist, Clean Agent)', 'Fire Blankets', 'Emergency Exit Lights', 'Fire Signage', 'Fire Safety PPE', 'Gas Leak Detection Systems'] },
+  { img: fireTestingImg,    icon: Settings, title: 'Testing & Maintenance', color: 'text-blue-600', bg: 'bg-blue-50', border: 'border-blue-200', items: ['Fire Extinguisher Refilling & Servicing', 'Fire Alarm Testing', 'Hydrant System Testing', 'Sprinkler Maintenance', 'Annual Maintenance Contracts (AMC)', 'Fire Equipment Inspection'] },
+  { img: fireTrainingImg,   icon: GraduationCap, title: 'Training & Compliance', color: 'text-green-600', bg: 'bg-green-50', border: 'border-green-500/20', items: ['Fire Safety Training', 'Fire Drill Management', 'Emergency Evacuation Training', 'First Aid Training', 'Fire Warden Training', 'Safety Awareness Programs'] },
 ];
 
 const extinguishers = [
@@ -25,7 +32,11 @@ export default function FireSafetyPage() {
 
       {/* Hero */}
       <section className="relative pt-32 pb-20 overflow-hidden bg-white">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-orange-600/10 rounded-full blur-3xl pointer-events-none" />
+        {/* Full hero banner image */}
+        <div className="absolute inset-0 pointer-events-none">
+          <img src={heroSecurityImg} alt="" className="w-full h-full object-cover object-center" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/20" />
+        </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Emergency Banner */}
           <div className="bg-red-50 border border-red-200 rounded-2xl p-6 mb-12 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -39,22 +50,22 @@ export default function FireSafetyPage() {
           </div>
 
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 bg-orange-50 border border-orange-200 rounded-full px-4 py-2 mb-6">
-              <Flame className="w-4 h-4 text-orange-600" />
-              <span className="text-orange-600 text-sm font-medium">Fire Safety Services</span>
+            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/30 backdrop-blur-sm rounded-full px-4 py-2 mb-6">
+              <Flame className="w-4 h-4 text-white" />
+              <span className="text-white text-sm font-medium">Fire Safety Services</span>
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-              Complete <span className="text-red-600">Fire Safety</span> Solutions
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 drop-shadow-lg">
+              Complete <span className="text-orange-400">Fire Safety</span> Solutions
             </h1>
-            <p className="text-gray-600 text-lg max-w-3xl mx-auto mb-8">
+            <p className="text-gray-200 text-lg max-w-3xl mx-auto mb-8">
               From risk assessment and system installation to training and compliance — we keep your premises fire-safe and compliant.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Link to="/contact" className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-gray-900 px-8 py-4 rounded-xl font-semibold transition-all hover:shadow-lg hover:shadow-red-100">
+              <Link to="/contact" className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-xl font-semibold transition-all hover:shadow-lg hover:shadow-red-900/50">
                 Request Fire Audit <ChevronRight className="w-5 h-5" />
               </Link>
-              <a href="tel:+911234567890" className="inline-flex items-center gap-2 border border-gray-300 hover:border-red-400 text-gray-900 px-8 py-4 rounded-xl font-semibold transition-all hover:bg-red-50">
-                <Phone className="w-5 h-5 text-red-600" /> Call Expert
+              <a href="tel:+911234567890" className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/30 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-semibold transition-all">
+                <Phone className="w-5 h-5 text-red-400" /> Call Expert
               </a>
             </div>
           </div>
@@ -69,21 +80,33 @@ export default function FireSafetyPage() {
             <p className="text-gray-600 text-lg">5 comprehensive categories covering all fire safety needs</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map(({ icon: Icon, title, color, bg, border, items }) => (
-              <div key={title} className={`bg-white border ${border} rounded-2xl p-6 hover:border-red-400 transition-all`}>
-                <div className="flex items-center gap-3 mb-5">
-                  <div className={`w-11 h-11 ${bg} rounded-xl flex items-center justify-center`}>
-                    <Icon className={`w-6 h-6 ${color}`} />
+            {services.map(({ img, icon: Icon, title, color, bg, border, items }) => (
+              <div key={title} className={`bg-white border ${border} rounded-2xl overflow-hidden hover:border-red-400 hover:shadow-xl hover:shadow-red-50 transition-all group`}>
+                {/* Image — transparent PNG on gradient bg */}
+                <div className="relative h-48 bg-gradient-to-br from-orange-50 to-red-100 flex items-end justify-center overflow-hidden">
+                  <div className="absolute inset-0 opacity-10"
+                    style={{ backgroundImage: 'radial-gradient(circle, #ea580c 1px, transparent 1px)', backgroundSize: '20px 20px' }} />
+                  {/* colored icon top-left */}
+                  <div className={`absolute top-3 left-3 w-9 h-9 ${bg} border border-white/60 rounded-xl flex items-center justify-center shadow z-10`}>
+                    <Icon className={`w-5 h-5 ${color}`} />
                   </div>
-                  <h3 className="text-gray-900 font-bold text-base">{title}</h3>
+                  <img
+                    src={img}
+                    alt={title}
+                    className="h-44 w-auto object-contain object-bottom drop-shadow-lg group-hover:scale-105 transition-transform duration-300 relative z-10"
+                  />
                 </div>
-                <ul className="space-y-2.5">
-                  {items.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-gray-600 text-sm">
-                      <ChevronRight className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />{item}
-                    </li>
-                  ))}
-                </ul>
+                {/* Title + list */}
+                <div className="p-5 border-t border-gray-100">
+                  <h3 className="text-gray-900 font-bold text-base mb-3 group-hover:text-red-600 transition-colors">{title}</h3>
+                  <ul className="space-y-2">
+                    {items.map((item) => (
+                      <li key={item} className="flex items-start gap-2 text-gray-600 text-sm">
+                        <ChevronRight className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />{item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             ))}
           </div>

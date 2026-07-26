@@ -1,5 +1,7 @@
 import { Banknote, ChevronRight, Phone, Lock, Truck, MapPin, Shield, Clock, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import heroSecurityImg from '../assets/hero-security.png';
+import cashImg from '../assets/cash-logistics.png';
 
 const services = ['Cash-in-Transit (CIT) Security', 'ATM Cash Replenishment Support', 'Cash Van Security Guards', 'Armed/Unarmed Security Personnel', 'Cash Escort Services', 'ATM Site Security', 'Cash Collection & Delivery Support', 'Vault & Cash Room Security', 'Cash Processing Centre Security', 'Cash Sorting Centre Security', 'Strong Room Security', 'Cash Movement Planning & Risk Assessment', 'Route Security & Escort Coordination', 'Emergency Response Support', '24×7 Security Monitoring', 'Security Supervisors for Cash Operations', 'GPS & Vehicle Monitoring Coordination', 'Incident Reporting & Documentation', 'Access Control at Cash Facilities', 'Security Audits & Compliance Support'];
 
@@ -27,37 +29,41 @@ export default function CashLogisticsPage() {
 
       {/* Hero */}
       <section className="relative pt-32 pb-20 overflow-hidden bg-white">
-        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-yellow-500/10 rounded-full blur-3xl pointer-events-none" />
+        {/* Full hero banner image */}
+        <div className="absolute inset-0 pointer-events-none">
+          <img src={heroSecurityImg} alt="" className="w-full h-full object-cover object-center" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/20" />
+        </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 bg-yellow-50 border border-yellow-200 rounded-full px-4 py-2 mb-6">
-              <Banknote className="w-4 h-4 text-yellow-600" />
-              <span className="text-yellow-600 text-sm font-medium">Cash Logistics Services</span>
+            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/30 backdrop-blur-sm rounded-full px-4 py-2 mb-6">
+              <Banknote className="w-4 h-4 text-white" />
+              <span className="text-white text-sm font-medium">Cash Logistics Services</span>
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-              Secure <span className="text-red-600">Cash Transit</span> Solutions
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 drop-shadow-lg">
+              Secure <span className="text-yellow-400">Cash Transit</span> Solutions
             </h1>
-            <p className="text-gray-600 text-lg max-w-3xl mx-auto mb-8">
+            <p className="text-gray-200 text-lg max-w-3xl mx-auto mb-8">
               Professional cash-in-transit and logistics services for banks, ATM operators, and financial institutions — ensuring every rupee reaches safely.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Link to="/contact" className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-gray-900 px-8 py-4 rounded-xl font-semibold transition-all hover:shadow-lg hover:shadow-red-100">
+              <Link to="/contact" className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-xl font-semibold transition-all hover:shadow-lg hover:shadow-red-900/50">
                 Request Services <ChevronRight className="w-5 h-5" />
               </Link>
-              <a href="tel:+911234567890" className="inline-flex items-center gap-2 border border-gray-300 hover:border-red-400 text-gray-900 px-8 py-4 rounded-xl font-semibold transition-all hover:bg-red-50">
-                <Phone className="w-5 h-5 text-red-600" /> Call Now
+              <a href="tel:+911234567890" className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/30 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-semibold transition-all">
+                <Phone className="w-5 h-5 text-red-400" /> Call Now
               </a>
             </div>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {features.map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="bg-gray-50 border border-yellow-200 rounded-2xl p-6 text-center hover:border-yellow-500/50 transition-all">
-                <div className="w-12 h-12 bg-yellow-50 rounded-xl flex items-center justify-center mx-auto mb-4">
-                  <Icon className="w-6 h-6 text-yellow-600" />
+              <div key={title} className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 text-center hover:bg-white/20 transition-all">
+                <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                  <Icon className="w-6 h-6 text-yellow-400" />
                 </div>
-                <h4 className="text-gray-900 font-semibold mb-2">{title}</h4>
-                <p className="text-gray-500 text-sm">{desc}</p>
+                <h4 className="text-white font-semibold mb-2">{title}</h4>
+                <p className="text-gray-200 text-sm">{desc}</p>
               </div>
             ))}
           </div>

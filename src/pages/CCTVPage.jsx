@@ -1,11 +1,17 @@
 import { Camera, ChevronRight, Phone, Wifi, Monitor, Wrench, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import heroSecurityImg from '../assets/hero-security.png';
+import cctvImg from '../assets/cctv.png';
+import cctvInstallImg from '../assets/cctv-installation.png';
+import cctvWirelessImg from '../assets/cctv-wireless.png';
+import cctvRecordingImg from '../assets/cctv-recording.png';
+import cctvMaintenanceImg from '../assets/cctv-maintenance.png';
 
 const services = [
-  { icon: Camera, title: 'CCTV Installation', color: 'text-blue-600', bg: 'bg-blue-50', border: 'border-blue-200', items: ['HD & 4K CCTV Camera Installation', 'IP Camera Installation', 'Analog Camera Installation', 'PTZ Camera Setup', 'Dome & Bullet Camera Installation', 'Night Vision Camera Installation'] },
-  { icon: Wifi, title: 'Wireless & Smart Systems', color: 'text-purple-600', bg: 'bg-purple-50', border: 'border-purple-200', items: ['Wireless CCTV System Setup', 'Remote Mobile Viewing Setup', 'Video Door Phone Installation', 'Biometric Attendance System', 'Access Control System Installation', 'Intercom System Installation'] },
-  { icon: Monitor, title: 'Recording & Storage', color: 'text-green-600', bg: 'bg-green-50', border: 'border-green-500/20', items: ['Network Video Recorder (NVR) Installation', 'Digital Video Recorder (DVR) Installation', 'Cloud Storage Solutions', 'Local Storage Setup', 'Backup & Redundancy Systems', 'Data Retention Management'] },
-  { icon: Wrench, title: 'Maintenance & Support', color: 'text-orange-600', bg: 'bg-orange-50', border: 'border-orange-200', items: ['CCTV Maintenance & AMC', 'CCTV Repair & Troubleshooting', 'CCTV System Upgrade', 'Health Check & Preventive Maintenance', 'Existing System Relocation', '24/7 Technical Support'] },
+  { img: cctvInstallImg,    icon: Camera, title: 'CCTV Installation', color: 'text-blue-600', bg: 'bg-blue-50', border: 'border-blue-200', items: ['HD & 4K CCTV Camera Installation', 'IP Camera Installation', 'Analog Camera Installation', 'PTZ Camera Setup', 'Dome & Bullet Camera Installation', 'Night Vision Camera Installation'] },
+  { img: cctvWirelessImg,   icon: Wifi, title: 'Wireless & Smart Systems', color: 'text-purple-600', bg: 'bg-purple-50', border: 'border-purple-200', items: ['Wireless CCTV System Setup', 'Remote Mobile Viewing Setup', 'Video Door Phone Installation', 'Biometric Attendance System', 'Access Control System Installation', 'Intercom System Installation'] },
+  { img: cctvRecordingImg,  icon: Monitor, title: 'Recording & Storage', color: 'text-green-600', bg: 'bg-green-50', border: 'border-green-500/20', items: ['Network Video Recorder (NVR) Installation', 'Digital Video Recorder (DVR) Installation', 'Cloud Storage Solutions', 'Local Storage Setup', 'Backup & Redundancy Systems', 'Data Retention Management'] },
+  { img: cctvMaintenanceImg,icon: Wrench, title: 'Maintenance & Support', color: 'text-orange-600', bg: 'bg-orange-50', border: 'border-orange-200', items: ['CCTV Maintenance & AMC', 'CCTV Repair & Troubleshooting', 'CCTV System Upgrade', 'Health Check & Preventive Maintenance', 'Existing System Relocation', '24/7 Technical Support'] },
 ];
 
 const pricing = [
@@ -22,25 +28,29 @@ export default function CCTVPage() {
 
       {/* Hero */}
       <section className="relative pt-32 pb-20 overflow-hidden bg-white">
-        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+        {/* Full hero banner image */}
+        <div className="absolute inset-0 pointer-events-none">
+          <img src={heroSecurityImg} alt="" className="w-full h-full object-cover object-center" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/20" />
+        </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-full px-4 py-2 mb-6">
-              <Camera className="w-4 h-4 text-blue-600" />
-              <span className="text-blue-600 text-sm font-medium">CCTV Services</span>
+            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/30 backdrop-blur-sm rounded-full px-4 py-2 mb-6">
+              <Camera className="w-4 h-4 text-white" />
+              <span className="text-white text-sm font-medium">CCTV Services</span>
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-              Professional <span className="text-red-600">CCTV Solutions</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 drop-shadow-lg">
+              Professional <span className="text-blue-400">CCTV Solutions</span>
             </h1>
-            <p className="text-gray-600 text-lg max-w-3xl mx-auto mb-8">
+            <p className="text-gray-200 text-lg max-w-3xl mx-auto mb-8">
               Complete surveillance systems from HD/4K installation to maintenance. Monitor your premises 24/7 with cutting-edge technology.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Link to="/contact" className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-gray-900 px-8 py-4 rounded-xl font-semibold transition-all hover:shadow-lg hover:shadow-red-100">
+              <Link to="/contact" className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-xl font-semibold transition-all hover:shadow-lg hover:shadow-red-900/50">
                 Get Free Quote <ChevronRight className="w-5 h-5" />
               </Link>
-              <a href="tel:+911234567890" className="inline-flex items-center gap-2 border border-gray-300 hover:border-red-400 text-gray-900 px-8 py-4 rounded-xl font-semibold transition-all hover:bg-red-50">
-                <Phone className="w-5 h-5 text-red-600" /> Call Expert
+              <a href="tel:+911234567890" className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/30 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-semibold transition-all">
+                <Phone className="w-5 h-5 text-red-400" /> Call Expert
               </a>
             </div>
           </div>
@@ -53,10 +63,10 @@ export default function CCTVPage() {
               { icon: Monitor, title: '24/7 Recording', desc: 'Continuous recording with motion detection and smart alerts.' },
               { icon: Camera, title: 'Secure Storage', desc: 'Encrypted cloud and local storage with backup options.' },
             ].map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:border-blue-500/50 transition-all">
-                <Icon className="w-10 h-10 text-blue-600 mb-4" />
-                <h3 className="text-gray-900 font-semibold mb-2">{title}</h3>
-                <p className="text-gray-500 text-sm">{desc}</p>
+              <div key={title} className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 hover:bg-white/20 transition-all">
+                <Icon className="w-10 h-10 text-blue-400 mb-4" />
+                <h3 className="text-white font-semibold mb-2">{title}</h3>
+                <p className="text-gray-200 text-sm">{desc}</p>
               </div>
             ))}
           </div>
@@ -71,21 +81,27 @@ export default function CCTVPage() {
             <p className="text-gray-600 text-lg">End-to-end surveillance solutions for every requirement</p>
           </div>
           <div className="grid sm:grid-cols-2 gap-6">
-            {services.map(({ icon: Icon, title, color, bg, border, items }) => (
-              <div key={title} className={`bg-white border ${border} rounded-2xl p-7 hover:border-red-400 transition-all`}>
-                <div className="flex items-center gap-3 mb-6">
-                  <div className={`w-12 h-12 ${bg} rounded-xl flex items-center justify-center`}>
-                    <Icon className={`w-6 h-6 ${color}`} />
+            {services.map(({ img, icon: Icon, title, color, bg, border, items }) => (
+              <div key={title} className={`bg-white border ${border} rounded-2xl overflow-hidden hover:border-red-400 hover:shadow-lg transition-all group`}>
+                <div className="h-64 overflow-hidden bg-gray-100 relative">
+                  <img src={img} alt={title} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                  <div className="absolute bottom-3 left-3 flex items-center gap-2">
+                    <div className={`w-9 h-9 ${bg} rounded-lg flex items-center justify-center`}>
+                      <Icon className={`w-5 h-5 ${color}`} />
+                    </div>
+                    <h3 className="text-white font-bold text-base drop-shadow">{title}</h3>
                   </div>
-                  <h3 className="text-gray-900 font-bold text-xl">{title}</h3>
                 </div>
-                <ul className="space-y-3">
-                  {items.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-gray-600 text-sm">
-                      <ChevronRight className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />{item}
-                    </li>
-                  ))}
-                </ul>
+                <div className="p-5">
+                  <ul className="space-y-2.5">
+                    {items.map((item) => (
+                      <li key={item} className="flex items-start gap-2 text-gray-600 text-sm">
+                        <ChevronRight className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />{item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             ))}
           </div>

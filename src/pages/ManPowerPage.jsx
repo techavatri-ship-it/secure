@@ -1,15 +1,25 @@
 import { Users, ChevronRight, Phone, Briefcase, Home, Car, HardHat, Wrench, Star, ShoppingBag, Package, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import heroSecurityImg from '../assets/hero-security.png';
+import manpowerImg from '../assets/manpower.png';
+import manpowerOfficeImg from '../assets/manpower-office.png';
+import manpowerHousekeepingImg from '../assets/manpower-housekeeping.png';
+import manpowerDriverImg from '../assets/manpower-driver.png';
+import manpowerConstructionImg from '../assets/manpower-construction.png';
+import manpowerTechnicalImg from '../assets/manpower-technical.png';
+import manpowerEventImg from '../assets/manpower-event.png';
+import manpowerRetailImg from '../assets/manpower-retail.png';
+import manpowerLogisticsImg from '../assets/manpower-logistics.png';
 
 const categories = [
-  { icon: Briefcase, title: 'Office & Administrative Staff', color: 'text-blue-600', bg: 'bg-blue-50', border: 'border-blue-200', items: ['Office Assistants', 'Data Entry Operators', 'Receptionists', 'Computer Operators', 'Back Office Executives', 'Office Boys'] },
-  { icon: Home, title: 'Housekeeping Staff', color: 'text-green-600', bg: 'bg-green-50', border: 'border-green-500/20', items: ['Housekeeping Associates', 'Janitors', 'Pantry Boys', 'Office Boys', 'Cleaning Staff'] },
-  { icon: Car, title: 'Driver Services', color: 'text-purple-600', bg: 'bg-purple-50', border: 'border-purple-200', items: ['Car Drivers', 'Commercial Vehicle Drivers', 'Truck Drivers', 'Bus Driver'] },
-  { icon: HardHat, title: 'Construction Manpower', color: 'text-orange-600', bg: 'bg-orange-50', border: 'border-orange-200', items: ['Masons', 'Carpenters', 'Electricians', 'Plumbers', 'Welders', 'Painters', 'General Labourers'] },
-  { icon: Wrench, title: 'Technical Manpower', color: 'text-cyan-600', bg: 'bg-cyan-50', border: 'border-cyan-500/20', items: ['Electricians', 'HVAC Technicians', 'CCTV Technicians', 'Fire Safety Technicians', 'Maintenance Technician'] },
-  { icon: Star, title: 'Event Manpower', color: 'text-pink-600', bg: 'bg-pink-50', border: 'border-pink-500/20', items: ['Event Staff', 'Volunteers', 'Ushers', 'Crowd Management Staff'] },
-  { icon: ShoppingBag, title: 'Retail & Sales Staff', color: 'text-yellow-600', bg: 'bg-yellow-50', border: 'border-yellow-200', items: ['Sales Executives', 'Cashiers', 'Store Keepers', 'Merchandisers'] },
-  { icon: Package, title: 'Logistics & Supply Chain', color: 'text-teal-600', bg: 'bg-teal-50', border: 'border-teal-500/20', items: ['Pickers', 'Packers', 'Inventory Staff', 'Dispatch Executives', 'Warehouse Supervisors'] },
+  { img: manpowerOfficeImg,       icon: Briefcase, title: 'Office & Administrative Staff', color: 'text-blue-600', bg: 'bg-blue-50', border: 'border-blue-200', items: ['Office Assistants', 'Data Entry Operators', 'Receptionists', 'Computer Operators', 'Back Office Executives', 'Office Boys'] },
+  { img: manpowerHousekeepingImg, icon: Home, title: 'Housekeeping Staff', color: 'text-green-600', bg: 'bg-green-50', border: 'border-green-500/20', items: ['Housekeeping Associates', 'Janitors', 'Pantry Boys', 'Office Boys', 'Cleaning Staff'] },
+  { img: manpowerDriverImg,       icon: Car, title: 'Driver Services', color: 'text-purple-600', bg: 'bg-purple-50', border: 'border-purple-200', items: ['Car Drivers', 'Commercial Vehicle Drivers', 'Truck Drivers', 'Bus Driver'] },
+  { img: manpowerConstructionImg, icon: HardHat, title: 'Construction Manpower', color: 'text-orange-600', bg: 'bg-orange-50', border: 'border-orange-200', items: ['Masons', 'Carpenters', 'Electricians', 'Plumbers', 'Welders', 'Painters', 'General Labourers'] },
+  { img: manpowerTechnicalImg,    icon: Wrench, title: 'Technical Manpower', color: 'text-cyan-600', bg: 'bg-cyan-50', border: 'border-cyan-500/20', items: ['Electricians', 'HVAC Technicians', 'CCTV Technicians', 'Fire Safety Technicians', 'Maintenance Technician'] },
+  { img: manpowerEventImg,        icon: Star, title: 'Event Manpower', color: 'text-pink-600', bg: 'bg-pink-50', border: 'border-pink-500/20', items: ['Event Staff', 'Volunteers', 'Ushers', 'Crowd Management Staff'] },
+  { img: manpowerRetailImg,       icon: ShoppingBag, title: 'Retail & Sales Staff', color: 'text-yellow-600', bg: 'bg-yellow-50', border: 'border-yellow-200', items: ['Sales Executives', 'Cashiers', 'Store Keepers', 'Merchandisers'] },
+  { img: manpowerLogisticsImg,    icon: Package, title: 'Logistics & Supply Chain', color: 'text-teal-600', bg: 'bg-teal-50', border: 'border-teal-500/20', items: ['Pickers', 'Packers', 'Inventory Staff', 'Dispatch Executives', 'Warehouse Supervisors'] },
 ];
 
 const benefits = [
@@ -38,33 +48,37 @@ export default function ManPowerPage() {
 
       {/* Hero */}
       <section className="relative pt-32 pb-20 overflow-hidden bg-white">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-3xl pointer-events-none" />
+        {/* Full hero banner image */}
+        <div className="absolute inset-0 pointer-events-none">
+          <img src={heroSecurityImg} alt="" className="w-full h-full object-cover object-center" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/20" />
+        </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 bg-purple-50 border border-purple-200 rounded-full px-4 py-2 mb-6">
-              <Users className="w-4 h-4 text-purple-600" />
-              <span className="text-purple-600 text-sm font-medium">Man Power Services</span>
+            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/30 backdrop-blur-sm rounded-full px-4 py-2 mb-6">
+              <Users className="w-4 h-4 text-white" />
+              <span className="text-white text-sm font-medium">Man Power Services</span>
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-              Skilled & Verified <span className="text-red-600">Manpower Solutions</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 drop-shadow-lg">
+              Skilled & Verified <span className="text-purple-400">Manpower Solutions</span>
             </h1>
-            <p className="text-gray-600 text-lg max-w-3xl mx-auto mb-8">
+            <p className="text-gray-200 text-lg max-w-3xl mx-auto mb-8">
               8 categories of trained, background-verified, and reliable manpower — from office staff and housekeeping to technical and logistics personnel.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Link to="/contact" className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-gray-900 px-8 py-4 rounded-xl font-semibold transition-all hover:shadow-lg hover:shadow-red-100">
+              <Link to="/contact" className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-xl font-semibold transition-all hover:shadow-lg hover:shadow-red-900/50">
                 Request Manpower <ChevronRight className="w-5 h-5" />
               </Link>
-              <a href="tel:+911234567890" className="inline-flex items-center gap-2 border border-gray-300 hover:border-red-400 text-gray-900 px-8 py-4 rounded-xl font-semibold transition-all hover:bg-red-50">
-                <Phone className="w-5 h-5 text-red-600" /> Call Now
+              <a href="tel:+911234567890" className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/30 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-semibold transition-all">
+                <Phone className="w-5 h-5 text-red-400" /> Call Now
               </a>
             </div>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-5">
             {[{ value: '8+', label: 'Staff Categories' }, { value: '500+', label: 'Active Deployments' }, { value: '48hrs', label: 'Deployment Time' }, { value: '100%', label: 'Verified Staff' }].map((s) => (
-              <div key={s.label} className="bg-gray-50 border border-purple-200 rounded-2xl p-6 text-center hover:border-purple-500/50 transition-all">
-                <div className="text-3xl font-bold text-purple-600 mb-1">{s.value}</div>
-                <div className="text-gray-500 text-sm">{s.label}</div>
+              <div key={s.label} className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 text-center hover:bg-white/20 transition-all">
+                <div className="text-3xl font-bold text-purple-400 mb-1">{s.value}</div>
+                <div className="text-gray-200 text-sm">{s.label}</div>
               </div>
             ))}
           </div>
@@ -79,21 +93,27 @@ export default function ManPowerPage() {
             <p className="text-gray-600 text-lg">Comprehensive staffing solutions across diverse roles</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {categories.map(({ icon: Icon, title, color, bg, border, items }) => (
-              <div key={title} className={`bg-white border ${border} rounded-2xl p-6 hover:border-red-400 transition-all group`}>
-                <div className="flex items-center gap-3 mb-5">
-                  <div className={`w-11 h-11 ${bg} rounded-xl flex items-center justify-center`}>
-                    <Icon className={`w-6 h-6 ${color}`} />
+            {categories.map(({ img, icon: Icon, title, color, bg, border, items }) => (
+              <div key={title} className={`bg-white border ${border} rounded-2xl overflow-hidden hover:border-red-400 hover:shadow-lg transition-all group`}>
+                <div className="h-52 overflow-hidden bg-gray-100 relative">
+                  <img src={img} alt={title} className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                  <div className="absolute bottom-2 left-2 flex items-center gap-1.5">
+                    <div className={`w-7 h-7 ${bg} rounded-lg flex items-center justify-center`}>
+                      <Icon className={`w-4 h-4 ${color}`} />
+                    </div>
+                    <h3 className="text-white font-bold text-xs drop-shadow leading-tight">{title}</h3>
                   </div>
-                  <h3 className="text-gray-900 font-bold text-sm leading-tight">{title}</h3>
                 </div>
-                <ul className="space-y-2">
-                  {items.map((item) => (
-                    <li key={item} className="flex items-center gap-2 text-gray-500 text-sm group-hover:text-gray-600 transition-colors">
-                      <div className="w-1.5 h-1.5 bg-red-500 rounded-full flex-shrink-0" />{item}
-                    </li>
-                  ))}
-                </ul>
+                <div className="p-4">
+                  <ul className="space-y-1.5">
+                    {items.map((item) => (
+                      <li key={item} className="flex items-center gap-2 text-gray-500 text-sm group-hover:text-gray-600 transition-colors">
+                        <div className="w-1.5 h-1.5 bg-red-500 rounded-full flex-shrink-0" />{item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             ))}
           </div>
